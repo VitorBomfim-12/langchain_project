@@ -3,9 +3,9 @@ from datetime import date,datetime
 from src.services.ageVerify import isOver18 
 
 class OwnerDTO(BaseModel):
-    name:str = Field(description="Nome do propietário",strip_whitespace=True)
-    cpf:str = Field(description="CPF do propietário",strip_whitespace=True)
-    birthday : date = Field(description="Data de nascimento.")
+    name:str = Field(default=None,description="Nome do propietário",strip_whitespace=True)
+    cpf:str = Field(default=None,description="CPF do propietário",strip_whitespace=True)
+    birthday : date = Field(default=None,description="Data de nascimento.")
 
 
     @field_validator("name")

@@ -3,7 +3,7 @@ from langchain.tools import tool
 import pymysql
 
 @tool
-def selectTransaction(cpf:str,storeID:int):
+def selectStoreAndOwner(cpf:str,storeID:int):
         """  Esta função retorna uma relação entre propietários e suas lojas, deve ser utilizada para
         identificar estas relações e cruzar dados para verificar possíveis fraudes.
             Argumentos:

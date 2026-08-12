@@ -3,9 +3,15 @@ from src.schemas.requestDTOs.OwnerDTO import OwnerDTO
 from src.schemas.requestDTOs.StoreDTO import StoreDTO
 from src.schemas.requestDTOs.StoreAndOwnersDTO import StoreAndOwnersDTO
 from src.schemas.requestDTOs.StoreAnalysisDTO import StoreAnalyzeInfo
+from src.schemas.requestDTOs.AnalyzeOwnerDTO import AnalyzeOwnerDTO
 from src.services.insertQuerys.InsertOwner import insertOwner
 from src.services.insertQuerys.InsertStore import insertStore
 from src.services.insertQuerys.InsertStoreAndOwners import insertStoreAndOwners
+from src.services.selectQuerys.SelectTransactionByDate import selectTransaction
+from src.services.selectQuerys.ChargebackPercent import selectChargebackPercent
+from src.services.selectQuerys.SelectValueByCPF import selectValueByCPF
+from src.services.selectQuerys.SelectStoreByCPF import selectStoreAndOwner
+from src.services.selectQuerys.SelectAVGValue import getAVGValue
 from src.agents.Agent import create_caronte_agent
 from src.agents.Prompts import store_analysis_prompt
 from src.schemas.responseDTOs.AgentResponse import agentResponse
@@ -63,7 +69,8 @@ def analyzeStore(payload : StoreAnalyzeInfo):
           'period': {payload.period}
             """}
     try:
-        agent = create_caronte_agent(store_analysis_prompt,agentResponse)
+        tools =[getAVGValue,selectChargebackPercent,selectTransaction]
+        agent = create_caronte_agent(store_analysis_prompt,agentResponse,tools)
         result = agent.invoke({"messages":[{"role":"user",
                                             "content":inputs}]})
         print (result)
@@ -73,5 +80,23 @@ def analyzeStore(payload : StoreAnalyzeInfo):
     except Exception as e:
         print (e)
         return {"status":f"erro{e}"}
-
-   
+@store_and_owner_router.post("/analyze-owner")
+def analyzeOwner(payload:AnalyzeOwnerDTO):
+    inputs = {f"""
+            'OwnerCPF':{payload.cpf}
+            'storeIDs': {payload.storeIDs}, 
+            'reason': {payload.reason},
+            'period': {payload.period}
+                """}
+    try:
+           tools =[selectStoreAndOwner,selectValueByCPF,selectTransaction,]
+           agent = create_caronte_agent(store_analysis_prompt,agentResponse,tools)
+           result = agent.invoke({"messages":[{"role":"user",
+                                               "content":inputs}]})
+           print (result)
+           return {"status":"Sucesso.",
+                   "resultado da analise":result["structured_response"]}
+       
+    except Exception as e:
+           print (e)
+           return {"status":f"erro{e}"}
