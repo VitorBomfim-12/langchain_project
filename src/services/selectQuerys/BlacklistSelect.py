@@ -1,8 +1,10 @@
 from src.services.DbSetup import DataBaseCon as DBC
 import pymysql
+from langchain.tools import tool
 
 
 
+@tool
 def blacklistQuery(storeID:int)->bool:
     """Essa função retorna um relatório, caso o estabelecimento
     esteja na blacklist, retorna um relatório com a classificação de risco e a razão da inserção do estabelecimento na blacklist

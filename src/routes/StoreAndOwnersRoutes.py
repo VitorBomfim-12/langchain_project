@@ -14,6 +14,7 @@ from src.services.selectQuerys.SelectStoreByCPF import selectStoreAndOwner
 from src.services.selectQuerys.SelectAVGValue import getAVGValue
 from src.agents.Agent import create_caronte_agent
 from src.agents.Prompts import store_analysis_prompt
+from src.agents.Prompts import owner_analysis_prompt
 from src.schemas.responseDTOs.AgentResponse import agentResponse
 
 store_and_owner_router = APIRouter(prefix="/clients",tags=["store and owners"])
@@ -90,7 +91,7 @@ def analyzeOwner(payload:AnalyzeOwnerDTO):
                 """}
     try:
            tools =[selectStoreAndOwner,selectValueByCPF,selectTransaction,]
-           agent = create_caronte_agent(store_analysis_prompt,agentResponse,tools)
+           agent = create_caronte_agent(owner_analysis_prompt,agentResponse,tools)
            result = agent.invoke({"messages":[{"role":"user",
                                                "content":inputs}]})
            print (result)
