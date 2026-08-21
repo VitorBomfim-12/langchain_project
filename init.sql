@@ -74,3 +74,10 @@ CONSTRAINT owner_id_block_fk FOREIGN KEY (owner_id) REFERENCES owners(id) ON DEL
 CONSTRAINT store_id_block_fk FOREIGN KEY (store_id) REFERENCES store(id) ON DELETE CASCADE
 )
 
+CREATE TABLE IF NOT EXISTS mails(
+id INT PRIMARY KEY AUTO_INCREMENT,
+mail VARCHAR(255) UNIQUE NOT NULL,
+user_role ('GESTOR','ANALISTA')
+);
+
+

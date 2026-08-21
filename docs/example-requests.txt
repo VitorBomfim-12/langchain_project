@@ -22,3 +22,12 @@
 {"storeID":1,
 "period":["2026-01-21","2026-06-21"],
 "reason":"teste do agente, faça o seu melhor"}
+
+{"cpf":"38288945325",
+"storeIDs":[1],
+"period":["2026-01-21","2026-06-21"],
+"reason":"teste do agente, faça o seu melhor"}
+
+{"storeID":1,
+"period":["2026-01-21","2026-06-21"],
+"reason":"Realize uma analise do estabelecimento, busque por CPFs com comportamento suspeito"}

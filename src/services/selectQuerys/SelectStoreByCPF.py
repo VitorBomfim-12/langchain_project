@@ -17,13 +17,13 @@ def selectStoreAndOwner(cpf:str,storeID:int):
                 SELECT
 
                 o.cpf AS owner_cpf,
-                s.store_id AS store_id_num
+                s.store_id AS store_id
 
                 FROM owners o
-                INNER JOIN store_owners s ON o.id = s.owners_id
+                INNER JOIN store_owners s ON o.id = s.owner_id
                 WHERE o.cpf = %s or s.store_id = %s
                 '''
-                cur.execute(sql,(cpf,))
+                cur.execute(sql,(cpf,storeID))
                 response = cur.fetchall()
                 
                 if response:
@@ -33,7 +33,7 @@ def selectStoreAndOwner(cpf:str,storeID:int):
                         
                         report+=(
                             f'ID- {t['owner_cpf']}|'
-                            f'ID- {t['store_id_num']}|'
+                            f'ID- {t['store_id']}|'
 
                         )
                     

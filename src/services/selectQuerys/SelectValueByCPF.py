@@ -21,7 +21,7 @@ def selectValueByCPF(cpf:str):
             AND transaction_cpf = %s
             GROUP BY transaction_cpf
                     '''
-            cur.execute(sql,(cpf))
+            cur.execute(sql,(cpf,))
             response = cur.fetchall()
             if response:
                     data = response[0]
