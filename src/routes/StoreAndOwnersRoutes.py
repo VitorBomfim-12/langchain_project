@@ -4,6 +4,7 @@ from src.schemas.requestDTOs.StoreDTO import StoreDTO
 from src.schemas.requestDTOs.StoreAndOwnersDTO import StoreAndOwnersDTO
 from src.schemas.requestDTOs.StoreAnalysisDTO import StoreAnalyzeInfo
 from src.schemas.requestDTOs.AnalyzeOwnerDTO import AnalyzeOwnerDTO
+from src.schemas.requestDTOs.cardIdDTO import CardIdDTO
 from src.services.insertQuerys.InsertOwner import insertOwner
 from src.services.insertQuerys.InsertStore import insertStore
 from src.services.insertQuerys.InsertStoreAndOwners import insertStoreAndOwners
@@ -82,22 +83,33 @@ def analyzeStore(payload : StoreAnalyzeInfo):
 @store_and_owner_router.post("/analyze-owner")
 def analyzeOwner(payload:AnalyzeOwnerDTO):
     try:
-            inputs = {f"""
-             'cpf':{payload.cpf},
-             'storeIDs': {payload.storeIDs}, 
-             'reason': {payload.reason},
-             'period': {payload.period}
-               """}
-            print (inputs)
-            tools =[selectStoreAndOwner,selectValueByCPF,selectTransaction]
-            agent = create_caronte_agent(owner_analysis_prompt,agentResponse,tools)
-            result = agent.invoke({"messages":[{"role":"user",
-                                               "content":inputs}]})
-            print (result)
-            return {"status":"Sucesso.",
-                   "resultado da analise":result["structured_response"]}
+        inputs = f"""
+         'cpf':{payload.cpf},
+         'storeIDs': {payload.storeIDs}, 
+         'reason': {payload.reason},
+         'period': {payload.period}
+           """
+        
+        tools =[selectStoreAndOwner,selectValueByCPF,selectTransaction]
+        agent = create_caronte_agent(owner_analysis_prompt,agentResponse,tools)
+        result = agent.invoke({"messages":[{"role":"user",
+                                           "content":inputs}]})
+        print (result)
+        return {"status":"Sucesso.",
+               "resultado da analise":result["structured_response"]}
        
     except Exception as e:
+        return {"status":f"erro{e}"}
         
-        return {"status":f"erro{e}"}    
-
+@store_and_owner_router.post
+def analyzeCard(payload:CardIdDTO):
+    
+    try:
+        inputs = f"""
+                'storeID:'{payload.cardId},
+                'period:' {payload.period},
+                'reason:' {payload.reason}
+                 """
+    except Exception as e:
+        pass
+    pass

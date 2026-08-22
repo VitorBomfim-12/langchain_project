@@ -12,6 +12,7 @@ class TransactionDTO(BaseModel):
     cpf : str = Field(strip_whitespace=True)
     location :list
     status: StatusEnum
+    card_id :int
     risk: RiskEnum
     reason:str
     storeID: int
