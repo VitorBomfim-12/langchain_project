@@ -1,9 +1,10 @@
 from src.services.DbSetup import DataBaseCon as DBC
+from src.schemas.requestDTOs.cardIdDTO import CardIdDTO
 import pymysql
 from datetime import datetime,time
 
 
-def findTransactionByCardId(cardId: int, initialDate:datetime, finalDate:datetime):
+def findTransactionByCardId(t:CardIdDTO):
 
     try:
         con = DBC.db_connect()
@@ -19,14 +20,14 @@ def findTransactionByCardId(cardId: int, initialDate:datetime, finalDate:datetim
               AND
               transaction_date BETWEEN %s and %s'''
         
-        initialDateQuery = datetime.combine(initialDate.date(),time.max)
-        finalDateQuery = datetime.combine(finalDate.date(),time.max)
+        initialDateQuery = datetime.combine(t.initialDate.date(),time.max)
+        finalDateQuery = datetime.combine(t.finalDate.date(),time.max)
                     
-        cur.execute(sql,(cardId,initialDateQuery,finalDateQuery))
+        cur.execute(sql,(t.cardId,initialDateQuery,finalDateQuery))
         response = cur.fetchall
 
         if response:
-            report = f'Relatório de compras feitas com o cartão de ID {cardId}'
+            report = f'Relatório de compras feitas com o cartão de ID {t.cardId}'
 
             for t in response:
                 report+=(
@@ -35,7 +36,7 @@ def findTransactionByCardId(cardId: int, initialDate:datetime, finalDate:datetim
                     f'CPF:{t['transaction_cpf']}'
                     f'ID do estabelecimento:{t['transaction_store_id']}')
             return response
-        return f'Nenhum relatório de compra no cartão de ID:{cardId}'
+        return f'Nenhum relatório de compra no cartão de ID:{t.cardId}'
     
     except pymysql.MySQLError as e:
             print(f"Erro :{e}")

@@ -110,6 +110,7 @@ def analyzeCard(payload:CardIdDTO):
                 'period:' {payload.period},
                 'reason:' {payload.reason}
                  """
+        
     except Exception as e:
         pass
     pass
