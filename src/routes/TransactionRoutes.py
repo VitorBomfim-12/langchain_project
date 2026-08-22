@@ -105,3 +105,8 @@ def alterTransactionStatus(payload : TransactionStatus):
         else:
             return {"status": "Sucesso.", 
                     "message": "Status atualizado com sucesso."}
+
+
+@transaction_router.get("/analyze-cpf")
+def analyzeCPF(cpf):
+    pass

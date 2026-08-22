@@ -61,11 +61,10 @@ def insertStoreOwnerRoute(payload : StoreAndOwnersDTO):
 @store_and_owner_router.post("/analyze-store")
 def analyzeStore(payload : StoreAnalyzeInfo):
     print(payload)
-    inputs = {f"""
-          'storeID': {payload.storeID}, 
-          'reason': {payload.reason},
-          'period': {payload.period}
-            """}
+    inputs = f"""
+          'storeID:'{payload.storeID},
+          'reason:' {payload.reason},
+          'period:' {payload.period}"""
     try:
         tools =[getAVGValue,selectChargebackPercent,selectTransaction]
         agent = create_caronte_agent(store_analysis_prompt,agentResponse,tools)

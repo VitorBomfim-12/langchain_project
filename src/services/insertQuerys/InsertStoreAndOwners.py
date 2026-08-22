@@ -26,6 +26,3 @@ def insertStoreAndOwners(t: StoreAndOwnersDTO):
             print(f"Erro :{e}")
             return "Erro no banco de dados"
     
-    finally:
-        if con.open:
-            con.close()
