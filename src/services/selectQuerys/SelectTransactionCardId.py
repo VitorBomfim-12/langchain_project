@@ -4,8 +4,12 @@ import pymysql
 from datetime import datetime,time
 
 
-def findTransactionByCardId(t:CardIdDTO):
-
+def findTransactionByCardId(cardId: str, initialDate:datetime, finalDate: datetime):
+    """Esta função retorna um relatório contendo todas as compras de um estabelecimento dentro de um período determinado.
+    Argumentos:
+    cardId : str (id único do cartão)
+    initialDate: datetime (data inicial para buscas no banco)
+    finalDate: datetime (data final para buscas no banco)"""
     try:
         con = DBC.db_connect()
         with con.cursor() as cur:
@@ -13,21 +17,22 @@ def findTransactionByCardId(t:CardIdDTO):
               transaction_value,
               transaction_date,
               transaction_cpf,
-              transaction_store_id
+              transaction_store_id,
+              transaction_status
               
               FROM transaction 
               WHERE card_id =%s 
               AND
               transaction_date BETWEEN %s and %s'''
         
-        initialDateQuery = datetime.combine(t.initialDate.date(),time.max)
-        finalDateQuery = datetime.combine(t.finalDate.date(),time.max)
+        initialDateQuery = datetime.combine(initialDate.date(),time.max)
+        finalDateQuery = datetime.combine(finalDate.date(),time.max)
                     
-        cur.execute(sql,(t.cardId,initialDateQuery,finalDateQuery))
+        cur.execute(sql,(cardId,initialDateQuery,finalDateQuery))
         response = cur.fetchall
 
         if response:
-            report = f'Relatório de compras feitas com o cartão de ID {t.cardId}'
+            report = f'Relatório de compras feitas com o cartão de ID {cardId}'
 
             for t in response:
                 report+=(
@@ -36,7 +41,7 @@ def findTransactionByCardId(t:CardIdDTO):
                     f'CPF:{t['transaction_cpf']}'
                     f'ID do estabelecimento:{t['transaction_store_id']}')
             return response
-        return f'Nenhum relatório de compra no cartão de ID:{t.cardId}'
+        return f'Nenhum relatório de compra no cartão de ID:{cardId}'
     
     except pymysql.MySQLError as e:
             print(f"Erro :{e}")
